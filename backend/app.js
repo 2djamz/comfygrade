@@ -1,7 +1,11 @@
+//Test Code taken from Geeks4Geeks, and tweaked
 const express = require("express");
-const mysql = require('mysqq');
+//const mysql = require('mysql');
+//const cors = require('cors');
 
 const app = express();
+//app.use(cors());
+
 const PORT = 3000;
 
 app.get("/", (req, res) => {
