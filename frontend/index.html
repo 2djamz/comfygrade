@@ -1,1 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ComfyGrade — Find your perfect study spot</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
 
+<header class="site-header">
+  <div class="container header-row">
+    <a href="#" class="logo">ComfyGrade</a>
+    <nav class="nav-links">
+      <a href="#filters">Features</a>
+      <a href="#spots">Spots</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#footer">Information</a>
+    </nav>
+    <div class="auth-buttons">
+      <a href="#" class="btn btn-outline">Log in</a>
+      <a href="#" class="btn btn-fill">Sign up</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-box">
+    <h1>Find your perfect study spot</h1>
+    <p>ComfyGrade maps every place to study around campus to fit your needs — libraries, academic buildings,
+      outdoor spots, and cafes — filterable by noise level and seating.</p>
+    <div class="search-row">
+      <input id="search-input" type="text" placeholder="Search buildings, floors, notes…">
+    </div>
+  </div>
+</section>
+
+<section id="filters" class="section">
+  <div class="container">
+    <h2>Filtering</h2>
+    <p class="section-sub">You no longer have to go building to building hoping for an open seat or a quiet
+      space. Stack filters to narrow it down.</p>
+
+    <div class="filter-groups" id="filter-groups">
+      <div class="filter-group">
+        <div class="filter-label">Noise level</div>
+        <div class="chip-row" data-filter="noise">
+          <button class="chip" data-value="quiet">Quiet</button>
+          <button class="chip" data-value="moderate">Moderate</button>
+          <button class="chip" data-value="lively">Lively</button>
+        </div>
+      </div>
+      <div class="filter-group">
+        <div class="filter-label">Minimum seats needed</div>
+        <input id="min-seating-input" type="number" min="1" placeholder="e.g. 4" class="seating-input">
+      </div>
+    </div>
+    <button id="clear-filters" class="link-btn">Clear all filters</button>
+  </div>
+</section>
+
+<section id="spots" class="section spots-section">
+  <div class="container">
+    <div class="spots-head">
+      <h2>Study Spots to Explore</h2>
+      <p id="results-summary" class="section-sub">Loading spots…</p>
+    </div>
+    <div id="spot-grid" class="spot-grid"></div>
+  </div>
+</section>
+
+<section id="testimonials" class="section">
+  <div class="container">
+    <h2>Testimonials</h2>
+    <p class="section-sub">A little about why people keep coming back to this app.</p>
+    <div class="testimonial-grid">
+      <div class="testimonial-card">
+        <div class="avatar" style="background:#E5F0E8;">🙂</div>
+        <div>
+          <div class="t-name">Varsha Maipady</div>
+          <div class="t-role">Software engineering undergraduate student</div>
+          <p>Using this website felt like it transformed me completely.</p>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="avatar" style="background:#FBEAEA;">🙂</div>
+        <div>
+          <div class="t-name">Jane Doe</div>
+          <div class="t-role">Bioinformatics masters student</div>
+          <p>Your expectations will fly sky high. I felt like I was soaring.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="footer" class="site-footer">
+  <div class="container footer-row">
+    <div class="footer-brand">ComfyGrade</div>
+    <div class="footer-col">
+      <div class="footer-heading">Spots</div>
+      <a href="#">Library spots</a>
+      <a href="#">Academic buildings</a>
+      <a href="#">Outdoor spots</a>
+      <a href="#">Cafes</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-heading">Features</div>
+      <a href="#">Pomodoro timer</a>
+      <a href="#">Spotify integration</a>
+      <a href="#">Dark mode</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-heading">Connect</div>
+      <a href="#">Instagram</a>
+      <a href="mailto:comfygrade@gmail.com">comfygrade@gmail.com</a>
+    </div>
+  </div>
+</footer>
+
+<script src="features.js"></script>
+</body>
+</html>
