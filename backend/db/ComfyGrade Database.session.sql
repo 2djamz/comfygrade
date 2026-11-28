@@ -1,6 +1,7 @@
+/*Study locations database*/
 CREATE TABLE IF NOT EXISTS locations (
   id              INT AUTO_INCREMENT PRIMARY KEY,
-  building_name   VARCHAR(120) NOT NULL,
+  building_name   VARCHAR(100) NOT NULL,
   floor_desc      VARCHAR(180),
   seating_min     INT,
   seating_max     INT,
@@ -22,6 +23,7 @@ CREATE TABLE IF NOT EXISTS locations (
   updated_at      TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
+/*Location ratings database*/
 CREATE TABLE IF NOT EXISTS ratings (
   id                  INT AUTO_INCREMENT PRIMARY KEY,
   location_id         INT NOT NULL,
@@ -35,6 +37,7 @@ CREATE TABLE IF NOT EXISTS ratings (
   FOREIGN KEY (location_id) REFERENCES locations(id) ON DELETE CASCADE
 );
 
+/*Check-in database*/
 CREATE TABLE IF NOT EXISTS check_ins (
   id              INT AUTO_INCREMENT PRIMARY KEY,
   location_id     INT NOT NULL,
