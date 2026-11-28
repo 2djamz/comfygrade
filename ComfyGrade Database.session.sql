@@ -1,0 +1,1 @@
+UPDATE locations SET building_name = 'Charles W. Davidson College of Engineering' WHERE building_name = 'Engineering Building';
