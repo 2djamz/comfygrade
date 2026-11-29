@@ -1,1 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ComfyGrade</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
 
+<header class="site-header">
+  <div class="container header-row">
+    <a href="#" class="logo">ComfyGrade</a>
+    <nav class="nav-links">
+      <a href="#filters">Features</a>
+      <a href="#spots">Spots</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#footer">Information</a>
+    </nav>
+    <div class="auth-buttons">
+      <a href="#" class="btn btn-outline">Log in</a>
+      <a href="#" class="btn btn-fill">Sign up</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-box">
+    <h1>Find your perfect study spot</h1>
+    <p>ComfyGrade maps every place to study around campus to fit your needs. Libraries, academic buildings, 
+        food spots, and cafes can be filtered by wifi, outlets, noise and crowd levels. Make sure your next 
+        study session is catered exactly to you!</p>
+      <a href="map.html" class="btn btn-fill">Browse the Map</a>
+  </div>
+</section>
+
+ <section id="spots" class="section spots-section">
+  <div class="container">
+    <div class="spots-head">
+        <h2>Study Spots to Explore</h2>
+      <p>Every listed spot comes with information on the wifi levels, number of outlets, seating, noise, and crowd level. </p>
+      <p id="results-summary" class="section-sub">Loading spots…</p>
+    </div>
+    <div id="spot-grid" class="spot-grid"></div>
+  </div>
+</section>
+
+
+<section id="filters" class="section">
+  <div class="container">
+    <h2>Filtering</h2>
+    <p class="section-sub">You no longer have to go building to building hoping for an open outlet or a quiet
+      space. Stack as many filters as you need.</p>
+
+    <div class="filter-groups" id="filter-groups">
+      <div class="filter-group">
+        <div class="filter-label">Noise level</div>
+        <div class="chip-row" data-filter="noise">
+          <button class="chip" data-value="quiet">Quiet</button>
+          <button class="chip" data-value="moderate">Moderate</button>
+          <button class="chip" data-value="lively">Lively</button>
+        </div>
+      </div>
+      <div class="filter-group">
+        <div class="filter-label">Charging outlets</div>
+        <div class="chip-row" data-filter="outlets">
+          <button class="chip" data-value="low">Low</button>
+          <button class="chip" data-value="moderate">Moderate</button>
+          <button class="chip" data-value="high">High</button>
+        </div>
+      </div>
+      <div class="filter-group">
+        <div class="filter-label">Access Type</div>
+        <div class="chip-row" data-filter="accessType">
+          <button class="chip" data-value="public">Public</button>
+          <button class="chip" data-value="student">Student Only</button>
+        </div>
+      </div>
+      <div class="filter-group">
+        <div class="filter-label">Amenities</div>
+        <div class="chip-row" data-filter="amenities" data-multi="true">
+          <button class="chip" data-value="wifi">Wifi</button>
+          <button class="chip" data-value="restrooms">Restrooms</button>
+          <button class="chip" data-value="food-nearby">Food nearby</button>
+          <button class="chip" data-value="printers">Printers</button>
+        </div>
+      </div>
+    </div>
+    <button id="clear-filters" class="link-btn">Clear all filters</button>
+  </div>
+</section>
+       
+
+<section id="testimonials" class="section">
+  <div class="container">
+    <h2>Testimonials</h2>
+    <p class="section-sub">A little about why people keep coming back to this app.</p>
+    <div class="testimonial-grid">
+      <div class="testimonial-card">
+        <div class="avatar" style="background:#E5F0E8;">🙂</div>
+        <div>
+          <div class="t-name">Varsha Maipady</div>
+          <div class="t-role">Software engineering undergraduate student</div>
+          <p>Using this website felt like it transformed me completely.</p>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="avatar" style="background:#FBEAEA;">🙂</div>
+        <div>
+          <div class="t-name">Jane Doe</div>
+          <div class="t-role">Bioinformatics masters student</div>
+          <p>Your expectations will fly sky high. I felt like I was soaring.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="footer" class="site-footer">
+  <div class="container footer-row">
+    <div class="footer-brand">ComfyGrade</div>
+    <div class="footer-col">
+      <div class="footer-heading">Spots</div>
+      <a href="#">Library spots</a>
+      <a href="#">Academic buildings</a>
+      <a href="#">Outdoor spots</a>
+      <a href="#">Cafes</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-heading">Features</div>
+      <a href="#">Pomodoro timer</a>
+      <a href="#">Spotify integration</a>
+      <a href="#">Dark mode</a>
+    </div>
+  </div>
+</footer>
+
+<script src="features.js"></script>
+</body>
+</html>
