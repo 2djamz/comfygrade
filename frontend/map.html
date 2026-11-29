@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ComfyGrade: Map, List &amp; Filters</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-row">
+    <a href="index.html" class="logo">ComfyGrade</a>
+    <div class="search-row" style="max-width:380px;">
+      <input id="search-input" type="text" placeholder="🔎 Search buildings, libraries, cafes…">
+    </div>
+    <div class="auth-buttons">
+      <a href="login.html" class="btn btn-outline">Log in</a>
+    </div>
+  </div>
+</header>
+
+<div class="map-layout">
+
+  <aside class="map-sidebar">
+    <div class="filter-section">
+      <div class="filter-label">Noise Level</div>
+      <div class="chip-row" data-filter="noise">
+        <button class="chip" data-value="quiet">Quiet</button>
+        <button class="chip" data-value="moderate">Moderate</button>
+        <button class="chip" data-value="lively">Lively</button>
+      </div>
+    </div>
+
+    <div class="filter-section">
+      <div class="filter-label">Charging outlets</div>
+      <div class="chip-row" data-filter="outletsBucket">
+        <button class="chip" data-value="low">Low</button>
+        <button class="chip" data-value="moderate">Moderate</button>
+        <button class="chip" data-value="high">High</button>
+      </div>
+    </div>
+
+  <div class="filter-section">
+    <div class="filter-label">Access Type</div>
+    <div class="chip-row" data-filter="accessType">
+      <button class="chip" data-value="Public">Public</button>
+      <button class="chip" data-value="Students">Student only</button>
+    </div>
+  </div>
+
+    <div class="filter-section">
+      <div class="filter-label">Seating Availability</div>
+      <div class="chip-row" data-filter="seatingBucket">
+        <button class="chip" data-value="small">15–20 seats</button>
+        <button class="chip" data-value="medium">21–50 seats</button>
+        <button class="chip" data-value="large">50+ seats</button>
+      </div>
+    </div>
+
+    <div class="filter-section">
+  <div class="filter-label">Distance</div>
+  <input type="range" id="distance-slider" class="distance-slider"
+         min="0" max="2" step="0.1" value="1">
+  <div class="distance-labels">
+    <span>0 mi</span>
+    <span>1 mi</span>
+    <span>2+ mi</span>
+  </div>
+</div>
+
+    <div class="filter-section">
+      <div class="filter-label">Amenities</div>
+      <div class="chip-row" data-filter="amenities" data-multi="true">
+        <button class="chip" data-value="Clean Bathrooms">Restrooms</button>
+        <button class="chip" data-value="vending">Food nearby</button>
+        <button class="chip" data-value="Printer">Printers</button>
+        <button class="chip" data-value="wifi">Wifi</button>
+      </div>
+      <p class="filter-note">Matches keywords in each spot's notes.</p>
+    </div>
+
+    <button id="clear-filters" class="link-btn">Clear all filters</button>
+  </aside>
+
+  <main class="map-main">
+    <div id="map-placeholder" class="map-placeholder">
+      <div class="map-pin-icon">📍</div>
+      <p>Map view coming soon — needs building coordinates and a Maps API key.</p>
+    </div>
+    <div id="map-canvas" style="display:none; height:320px; border-radius:14px;"></div>
+
+    <div class="map-results">
+      <p id="results-summary" class="section-sub">Loading spots…</p>
+      <div id="spot-list" class="spot-list"></div>
+    </div>
+  </main>
+
+</div>
+
+<script src="map.js"></script>
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBVbVlfHokacKJXTWWRTTE8TQG6_guGJO0&callback=initComfyGradeMap" async defer></script>
+</body>
+</html>
