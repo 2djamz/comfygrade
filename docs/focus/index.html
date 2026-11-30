@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#dce9f5">
+  <title>comfygrade | focus timer</title>
+  <link rel="stylesheet" href="pomodoro.css?v=paint-close-6">
+  <script defer src="settings.js?v=win98-error-1"></script>
+  <script defer src="progress.js"></script>
+  <script defer src="session.js?v=paint-popup-3"></script>
+  <script defer src="timer.js"></script>
+  <script defer src="spotify.js?v=win98-error-2"></script>
+  <script defer src="ambient.js?v=win98-error-2"></script>
+</head>
+<body class="pomodoro-page">
+  <a class="skip-link" href="#timer">Skip to timer</a>
+  <!-- These color filters tint the Paint frame to match each theme. -->
+  <svg class="paint-filters" width="0" height="0" aria-hidden="true" focusable="false">
+    <filter id="paint-frame-light" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 .105882  0 1 0 0 .145098  0 0 1 0 .176471  0 0 0 1 0"></feColorMatrix></filter>
+    <filter id="paint-frame-dark" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 -.552941  0 1 0 0 -.482353  0 0 1 0 -.396078  0 0 0 1 0"></feColorMatrix></filter>
+  </svg>
+  <audio id="session-chime" src="assets/sounds/Notify.wav" preload="auto" aria-hidden="true"></audio>
+
+  <header class="site-header">
+    <a class="brand" href="../index.html">comfygrade</a>
+    <div class="header-actions">
+      <span class="theme-label" id="theme-label">light mode</span>
+      <button id="theme-toggle" class="theme-switch" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
+        <img class="theme-icon sun-icon" src="assets/icons/win98/media_player_stream_sun4.png" alt="">
+        <img class="theme-icon moon-icon" src="assets/icons/win98/standby_monitor_moon-5.png" alt="">
+        <span class="theme-knob" aria-hidden="true"></span>
+      </button>
+      <a class="menu-link" href="../index.html">home ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-intro">
+      <div>
+        <p class="kicker">a comfy place to get things done</p>
+        <h1>focus room</h1>
+      </div>
+      <div class="streak-display" aria-label="Study streak">
+        <img class="streak-icon" src="assets/icons/win98/calendar2.png" alt="">
+        <div>
+          <strong id="streak-value">0 day streak</strong>
+          <span id="streak-best">best: 0 days</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="workspace">
+      <section class="panel spotify-panel" aria-labelledby="spotify-heading">
+        <div class="panel-title window-title"><div class="window-heading"><img class="win-icon" src="assets/icons/win98/cd_audio_cd_a-5.png" alt=""><h2 id="spotify-heading">playlist</h2></div><span class="window-decoration" aria-hidden="true"><i class="window-min"></i><i class="window-max"></i><i class="window-close"></i></span></div>
+        <div class="window-body">
+        <p class="description">listen to some study jams</p>
+        <form id="spotify-form" class="spotify-form" novalidate>
+          <label for="spotify-url">public spotify playlist link</label>
+          <div class="playlist-controls">
+            <input id="spotify-url" type="url" placeholder="paste a playlist link" autocomplete="off" spellcheck="false" aria-describedby="spotify-playback-note spotify-message">
+            <button type="submit" class="small-button">load</button>
+          </div>
+          <p id="spotify-message" class="form-message" role="status" aria-live="polite"></p>
+        </form>
+        <p id="spotify-playback-note" class="field-help">for songs to play completely make sure you're logged into spotify on the same browser!</p>
+        <iframe id="spotify-player" title="Spotify playlist player" src="https://open.spotify.com/embed/playlist/32nCTHyDdztkanmT2b4QIi?utm_source=generator&amp;theme=0" width="100%" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        </div>
+      </section>
+
+      <section class="panel timer-panel" id="timer" aria-labelledby="timer-heading">
+        <div class="timer-header window-title"><div class="window-heading"><img class="win-icon" src="assets/icons/win98/time_and_date-5.png" alt=""><h2 id="timer-heading">pomodoro timer</h2></div><span class="window-decoration" aria-hidden="true"><i class="window-min"></i><i class="window-max"></i><i class="window-close"></i></span></div>
+        <div class="window-body">
+        <div class="mode-row"><span class="session-badge" id="session-badge">focus mode</span></div>
+        <p class="sr-only" id="session-hint">Settle in. You've got this.</p>
+        <figure class="clock" aria-label="Timer progress">
+          <svg class="progress-ring" viewBox="0 0 240 240" aria-hidden="true">
+            <circle class="progress-ring__track" cx="120" cy="120" r="104"></circle>
+            <circle class="progress-ring__circle" cx="120" cy="120" r="104"></circle>
+          </svg>
+          <div class="clock-center">
+            <span id="session-label" class="sr-only">FOCUS SESSION</span>
+            <div class="time-display" role="timer" aria-live="off" aria-label="Time remaining">
+              <span class="mins">25</span><span aria-hidden="true">:</span><span class="secs">00</span>
+            </div>
+            <span class="clock-caption">minutes : seconds</span>
+          </div>
+        </figure>
+        <div class="session-task-display">
+          <span>this session</span>
+          <p id="task-preview" class="task-placeholder">write a task on your sticky note →</p>
+        </div>
+        <p id="timer-status" class="sr-only" role="status" aria-live="polite">Focus session ready.</p>
+        <div class="btn-group" aria-label="Timer controls">
+          <button class="start primary-button" type="button">Start focus <span aria-hidden="true">→</span></button>
+          <button class="pause secondary-button" type="button" disabled>pause</button>
+          <button class="reset secondary-button" type="button">reset</button>
+        </div>
+        <p class="completed-line" id="completed-count">0 focus sessions completed</p>
+
+        <div class="settings-divider"></div>
+        <div class="settings-header"><h3>session lengths</h3><span aria-hidden="true">min</span></div>
+        <form id="timer-settings" class="timer-settings" novalidate>
+          <div class="duration-field">
+            <label for="focusTime">focus</label>
+            <input type="number" id="focusTime" min="1" max="500" step="1" value="25" inputmode="numeric" aria-describedby="settings-message">
+          </div>
+          <div class="duration-field">
+            <label for="breakTime">break</label>
+            <input type="number" id="breakTime" min="1" max="500" step="1" value="5" inputmode="numeric" aria-describedby="settings-message">
+          </div>
+          <button type="submit" class="save-button">save</button>
+          <p id="settings-message" class="form-message" role="status" aria-live="polite"></p>
+        </form>
+        </div>
+      </section>
+
+      <div class="side-stack">
+        <aside class="sticky-note" aria-labelledby="note-heading">
+          <div class="paint-frame">
+            <div class="paint-titlebar" aria-hidden="true">
+              <div class="paint-title"><img src="assets/icons/win98/mspaint_2-5.png" alt=""><span>untitled - Paint</span></div>
+              <span class="window-decoration"><i class="window-min"></i><i class="window-max"></i><i class="window-close"></i></span>
+            </div>
+            <div class="paint-menubar" aria-hidden="true"><span>File</span><span>Edit</span><span>View</span><span>Image</span><span>Options</span><span>Help</span></div>
+            <div class="paint-status" aria-hidden="true">choose a color above.</div>
+            <div id="note-canvas" class="paint-canvas">
+              <div class="sticky-top"><h2 id="note-heading">I WILL...</h2><img class="note-icon" src="assets/icons/win98/notepad-5.png" alt=""></div>
+              <label class="sr-only" for="session-task">Task for this Pomodoro session</label>
+              <textarea id="session-task" maxlength="120" rows="3" placeholder="write your task here..."></textarea>
+              <div class="sticky-bottom"><span>enter when done</span><button id="clear-task" type="button"><img class="clear-icon" src="assets/icons/win98/recycle_bin_empty-5.png" alt="">clear</button></div>
+            </div>
+            <div class="paint-palette" role="radiogroup" aria-label="Note background color">
+              <input class="paint-swatch" type="radio" name="note-color" value="#000000" aria-label="Black" title="Black">
+              <input class="paint-swatch" type="radio" name="note-color" value="#7b7b7b" aria-label="Gray" title="Gray">
+              <input class="paint-swatch" type="radio" name="note-color" value="#7b0000" aria-label="Dark red" title="Dark red">
+              <input class="paint-swatch" type="radio" name="note-color" value="#7b7b00" aria-label="Olive" title="Olive">
+              <input class="paint-swatch" type="radio" name="note-color" value="#007b00" aria-label="Dark green" title="Dark green">
+              <input class="paint-swatch" type="radio" name="note-color" value="#007b7b" aria-label="Teal" title="Teal">
+              <input class="paint-swatch" type="radio" name="note-color" value="#00007b" aria-label="Navy" title="Navy">
+              <input class="paint-swatch" type="radio" name="note-color" value="#7b007b" aria-label="Purple" title="Purple">
+              <input class="paint-swatch" type="radio" name="note-color" value="#7b7b39" aria-label="Dark olive" title="Dark olive">
+              <input class="paint-swatch" type="radio" name="note-color" value="#003939" aria-label="Dark teal" title="Dark teal">
+              <input class="paint-swatch" type="radio" name="note-color" value="#007bff" aria-label="Blue" title="Blue">
+              <input class="paint-swatch" type="radio" name="note-color" value="#00397b" aria-label="Dark blue" title="Dark blue">
+              <input class="paint-swatch" type="radio" name="note-color" value="#3900ff" aria-label="Violet" title="Violet">
+              <input class="paint-swatch" type="radio" name="note-color" value="#7b3900" aria-label="Brown" title="Brown">
+              <input class="paint-swatch" type="radio" name="note-color" value="#ffffff" aria-label="White" title="White">
+              <input class="paint-swatch" type="radio" name="note-color" value="#bdbdbd" aria-label="Light gray" title="Light gray">
+              <input class="paint-swatch" type="radio" name="note-color" value="#ff0000" aria-label="Red" title="Red">
+              <input class="paint-swatch" type="radio" name="note-color" value="#ffff00" aria-label="Yellow" title="Yellow">
+              <input class="paint-swatch" type="radio" name="note-color" value="#00ff00" aria-label="Lime" title="Lime">
+              <input class="paint-swatch" type="radio" name="note-color" value="#00ffff" aria-label="Cyan" title="Cyan">
+              <input class="paint-swatch" type="radio" name="note-color" value="#0000ff" aria-label="Royal blue" title="Royal blue">
+              <input class="paint-swatch" type="radio" name="note-color" value="#ff00ff" aria-label="Magenta" title="Magenta">
+              <input class="paint-swatch" type="radio" name="note-color" value="#ffff7b" aria-label="Pale yellow" title="Pale yellow" checked>
+              <input class="paint-swatch" type="radio" name="note-color" value="#00ff7b" aria-label="Mint" title="Mint">
+              <input class="paint-swatch" type="radio" name="note-color" value="#7bffff" aria-label="Light cyan" title="Light cyan">
+              <input class="paint-swatch" type="radio" name="note-color" value="#7b7bff" aria-label="Periwinkle" title="Periwinkle">
+              <input class="paint-swatch" type="radio" name="note-color" value="#ff007b" aria-label="Pink" title="Pink">
+              <input class="paint-swatch" type="radio" name="note-color" value="#ff7b39" aria-label="Orange" title="Orange">
+            </div>
+          </div>
+          <div class="paint-mobile-color">
+            <label for="note-color-select">note color</label>
+            <select id="note-color-select">
+              <option value="#000000">Black</option>
+              <option value="#7b7b7b">Gray</option>
+              <option value="#7b0000">Dark red</option>
+              <option value="#7b7b00">Olive</option>
+              <option value="#007b00">Dark green</option>
+              <option value="#007b7b">Teal</option>
+              <option value="#00007b">Navy</option>
+              <option value="#7b007b">Purple</option>
+              <option value="#7b7b39">Dark olive</option>
+              <option value="#003939">Dark teal</option>
+              <option value="#007bff">Blue</option>
+              <option value="#00397b">Dark blue</option>
+              <option value="#3900ff">Violet</option>
+              <option value="#7b3900">Brown</option>
+              <option value="#ffffff">White</option>
+              <option value="#bdbdbd">Light gray</option>
+              <option value="#ff0000">Red</option>
+              <option value="#ffff00">Yellow</option>
+              <option value="#00ff00">Lime</option>
+              <option value="#00ffff">Cyan</option>
+              <option value="#0000ff">Royal blue</option>
+              <option value="#ff00ff">Magenta</option>
+              <option value="#ffff7b" selected>Pale yellow</option>
+              <option value="#00ff7b">Mint</option>
+              <option value="#7bffff">Light cyan</option>
+              <option value="#7b7bff">Periwinkle</option>
+              <option value="#ff007b">Pink</option>
+              <option value="#ff7b39">Orange</option>
+            </select>
+          </div>
+        </aside>
+        <details class="panel task-history">
+          <summary><span>finished tasks (<span id="finished-task-count">0</span>)</span><span class="history-arrow" aria-hidden="true"></span></summary>
+          <div class="history-content">
+            <p id="empty-task-history">no tasks completed yet.</p>
+            <ol id="finished-task-list" aria-label="Finished tasks"></ol>
+            <button id="clear-task-history" type="button">clear history</button>
+          </div>
+        </details>
+        <section class="panel ambient-panel" aria-labelledby="ambient-heading">
+          <div class="panel-title window-title"><div class="window-heading"><img class="win-icon" src="assets/icons/win98/loudspeaker_rays-1.png" alt=""><h2 id="ambient-heading">ambient sounds</h2></div><span class="window-decoration" aria-hidden="true"><i class="window-min"></i><i class="window-max"></i><i class="window-close"></i></span></div>
+          <div class="window-body">
+          <p class="description">create your own sound mix ♬</p>
+          <div class="sound-list">
+            <div class="sound-row">
+              <div class="sound-title"><label for="sound-rain">rain</label><output for="sound-rain" id="rain-value">30%</output></div>
+              <input id="sound-rain" class="sound-volume" data-sound="rain" type="range" min="0" max="100" value="30" aria-label="Rain volume">
+            </div>
+            <div class="sound-row">
+              <div class="sound-title"><label for="sound-ocean">ocean</label><output for="sound-ocean" id="ocean-value">0%</output></div>
+              <input id="sound-ocean" class="sound-volume" data-sound="ocean" type="range" min="0" max="100" value="0" aria-label="Ocean volume">
+            </div>
+            <div class="sound-row">
+              <div class="sound-title"><label for="sound-brown">brown noise</label><output for="sound-brown" id="brown-value">0%</output></div>
+              <input id="sound-brown" class="sound-volume" data-sound="brown" type="range" min="0" max="100" value="0" aria-label="Brown noise volume">
+            </div>
+          </div>
+          <button id="ambient-toggle" class="sound-button" type="button" aria-pressed="false">Play ambient sounds <span aria-hidden="true">▶</span></button>
+          <p id="ambient-message" class="field-help" role="status" aria-live="polite">Adjust the sliders, then press play.</p>
+          <div class="sound-divider"></div>
+          <div class="alarm-setting">
+            <div><strong>session chime</strong><p>Play a sound when a session ends.</p></div>
+            <label class="switch"><input id="alarm-toggle" type="checkbox" checked aria-label="Session chime"><span aria-hidden="true"><img class="chime-icon" src="assets/icons/win98/midi_bl-2.png" alt=""></span></label>
+          </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <div id="task-popup" class="task-popup" role="status" aria-live="polite" hidden>
+    <img src="assets/images/task-added.gif" alt="I'll put it on the list.">
+    <button id="dismiss-task-popup" type="button" aria-label="Dismiss task popup">×</button>
+  </div>
+  <dialog id="error-dialog" class="error-dialog" aria-labelledby="error-dialog-title" aria-describedby="error-dialog-message">
+    <div class="window-title error-titlebar">
+      <div class="window-heading"><h2 id="error-dialog-title">error</h2></div>
+      <button id="error-close" class="error-close" type="button" aria-label="Close error">×</button>
+    </div>
+    <div class="error-dialog-content">
+      <img class="error-icon" src="assets/icons/win98/msg_error-1.png" alt="">
+      <p id="error-dialog-message"></p>
+    </div>
+    <div class="error-dialog-actions"><button id="error-ok" type="button" autofocus>OK</button></div>
+  </dialog>
+  <dialog id="session-complete-dialog" class="completion-dialog" aria-labelledby="completion-heading" aria-describedby="completion-question completion-task">
+    <div class="window-title dialog-titlebar" aria-hidden="true"><div class="window-heading"><img class="win-icon" src="assets/icons/win98/time_and_date-5.png" alt=""><span>comfygrade</span></div><span class="window-decoration" aria-hidden="true"><i class="window-min"></i><i class="window-max"></i><i class="window-close"></i></span></div>
+    <div class="completion-content">
+      <h2 id="completion-heading">session complete</h2>
+      <p id="completion-question">Did you finish your task?</p>
+      <p id="completion-task" class="completion-task"></p>
+      <div class="completion-actions">
+        <button id="task-finished" type="button" autofocus>yes, task finished</button>
+        <button id="extend-session" type="button">extend for another session</button>
+      </div>
+      <button id="break-with-task" class="completion-link" type="button">← take a break instead</button>
+    </div>
+  </dialog>
+  <footer class="page-footer"><span>comfygrade / study space</span><span>good luck with your work! ᯓ★</span></footer>
+</body>
+</html>
