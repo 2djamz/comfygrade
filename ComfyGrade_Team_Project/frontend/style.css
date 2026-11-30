@@ -1,3 +1,9 @@
+@font-face {
+  font-family: 'Daydream';
+  src: url('focus/assets/fonts/Daydream-Demo.otf') format('opentype');
+  font-display: swap;
+}
+
 :root {
   --bg: #F9F6F1;
   --text: #263241;
@@ -68,9 +74,10 @@ a{
   flex-wrap: wrap; 
 }
 .logo{
-  font-family: 'Fraunces', serif; 
-  font-weight: 700; 
+  font-family: 'Daydream', monospace;
+  font-weight: 400;
   font-size: 20px; 
+  color: #293952;
 }
 .nav-links{ 
   display: flex; 
