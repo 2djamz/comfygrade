@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#bfd1e7">
+  <title>Sign up | ComfyGrade</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body class="auth-page">
+  <header class="site-header">
+    <div class="container header-row">
+      <a href="index.html" class="logo">ComfyGrade</a>
+      <a href="index.html" class="btn btn-outline">Home</a>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <section class="auth-card" aria-labelledby="signup-heading">
+      <p class="auth-kicker">Find your place to focus</p>
+      <h1 id="signup-heading">Create an account</h1>
+      <p class="auth-description">Save your favorites and make every study session comfy :)</p>
+
+      <form class="auth-form" method="post" data-auth-action="signup">
+        <div class="auth-field">
+          <label for="signup-name">Name</label>
+          <input id="signup-name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="auth-field">
+          <label for="signup-email">Email</label>
+          <input id="signup-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="auth-field">
+          <label for="signup-password">Password</label>
+          <input id="signup-password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+          <span class="auth-hint">Use at least 8 characters.</span>
+        </div>
+        <div class="auth-field">
+          <label for="signup-confirm-password">Confirm password</label>
+          <input id="signup-confirm-password" name="confirmPassword" type="password" autocomplete="new-password" required>
+        </div>
+        <button class="btn btn-fill auth-submit" type="submit">Create account</button>
+        <p class="auth-message" data-form-message role="status" aria-live="polite"></p>
+      </form>
+
+      <p class="auth-switch">Already have an account? <a href="login.html">Log in</a></p>
+    </section>
+  </main>
+
+  <script defer src="auth.js"></script>
+</body>
+</html>
