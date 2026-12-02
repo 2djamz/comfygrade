@@ -9,6 +9,13 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="auth.css">
 </head>
+
+<script>
+  if (localStorage.getItem('comfygrade-dark-mode') === 'true') {
+    document.body.classList.add('dark-mode');
+  }
+</script>
+
 <body class="auth-page">
   <header class="site-header">
     <div class="container header-row">
@@ -49,6 +56,13 @@
     </section>
   </main>
 
-  <script defer src="auth.js"></script>
+    <script defer src="auth.js"></script>
+  <script>
+    if (localStorage.getItem('comfygrade-dark-mode') === 'true') {
+      document.body.classList.add('dark-mode');
+    }
+  </script>
+</body>
+</html>
 </body>
 </html>

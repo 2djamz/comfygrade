@@ -57,6 +57,12 @@ body.dark-mode {
   --grid-line: rgba(255, 255, 255, 0.06);
 }
 
+body.dark-mode .auth-field input {
+  background: var(--panel);
+  color: var(--text);
+  border-color: var(--border);
+}
+
 body.dark-mode .logo {
   color: #E6ECF2;
 }
