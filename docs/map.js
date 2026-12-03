@@ -287,6 +287,20 @@ function infoWindowHTML(spot) {
     </div>`;
 }
 
+const darkModeToggle = document.getElementById('dark-mode-toggle');
+function applyDarkModePref() {
+  const isDark = localStorage.getItem('comfygrade-dark-mode') === 'true';
+  document.body.classList.toggle('dark-mode', isDark);
+}
+if (darkModeToggle) {
+  darkModeToggle.addEventListener('click', (e) => {
+    e.preventDefault();
+    const isDark = document.body.classList.toggle('dark-mode');
+    localStorage.setItem('comfygrade-dark-mode', isDark);
+  });
+}
+applyDarkModePref();
+
 (async () => {
   state.userLocation = await requestUserLocation();
   loadSpots();

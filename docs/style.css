@@ -1,18 +1,30 @@
 @font-face {
   font-family: 'Daydream';
   src: url('focus/assets/fonts/Daydream-Demo.otf') format('opentype');
-  font-display: swap;
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Pixelify Sans';
+  src: url('focus/assets/fonts/PixelifySans-Variable.ttf') format('truetype');
+  font-weight: 400 700;
+  font-style: normal;
 }
 
 :root {
   --bg: #F9F6F1;
-  --text: #263241;
+  --text: #080809;
   --muted: #5B6B7D;
   --border: #E4E9F0;
   --accent: #BFD1E7;
   --accent-dark: #A7BCD6;
   --accent-text: #3E5C7E;
   --panel: #BFD1E7;
+  --bevel-light: #FFFFFF;
+  --bevel-mid: var(--border);
+  --bevel-dark: var(--accent-dark);
+  --grid-line: rgba(38, 50, 65, 0.08);
 }
 
 /*Sets a universal baseline sizing for all of the elements of this website*/
@@ -24,11 +36,61 @@ body{
   margin: 0; 
   font-family: 'Work Sans', sans-serif; 
   color: var(--text); 
-  background: var(--panel); 
+  background: var(--panel);
+  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Dark mode */
+body.dark-mode {
+  --bg: #1B2430;
+  --text: #E6ECF2;
+  --muted: #90A2B8;
+  --border: #2E3A4A;
+  --accent: #2E3A4A;
+  --accent-dark: #3C4C60;
+  --accent-text: #9FC1E6;
+  --panel: #10161F;
+  --bevel-light: #4A5A6E;
+  --bevel-dark: #05080C;
+  --bevel-mid: #2E3A4A;
+  --grid-line: rgba(255, 255, 255, 0.06);
+}
+
+body.dark-mode .auth-field input {
+  background: var(--panel);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+body.dark-mode .logo {
+  color: #E6ECF2;
+}
+
+body.dark-mode .site-header {
+  background: rgba(16, 22, 31, 0.9);
+}
+
+body.dark-mode .spot-card,
+body.dark-mode .testimonial-card,
+body.dark-mode .spot-row,
+body.dark-mode .chip,
+body.dark-mode #search-input,
+body.dark-mode .map-sidebar {
+  background: #1B2430;
+  color: var(--text);
+}
+
+body.dark-mode .site-footer {
+  background: #05080C;
+}
+
+body.dark-mode .btn-fill {
+  color: #263241;
 }
 
 h1, h2{
-  font-family: 'Fraunces', serif;
+  font-family: 'Pixelify Sans', sans-serif;
   font-weight: 700; 
   margin: 0; 
 }
@@ -103,11 +165,22 @@ a{
   align-items: center; 
   justify-content: center; 
   padding: 10px 20px; 
-  border-radius: 999px;
+  border-radius: 2px;
   font-weight: 600; 
   font-size: 14px; 
-  border: none; 
   cursor: pointer; 
+  border: 2px solid;
+  border-color: var(--bevel-light) var(--bevel-dark) var(--bevel-dark) var(--bevel-light);
+}
+.btn-fill{ 
+  background: #FBEAE0; 
+  color: var(--text); 
+}
+.btn-fill:hover{ 
+  background: #F4D4CF; 
+}
+.btn-fill:active{
+  border-color: var(--bevel-dark) var(--bevel-light) var(--bevel-light) var(--bevel-dark);
 }
 .btn-fill{ 
   background: #FBEAE0; 
@@ -125,6 +198,8 @@ a{
 /*Hero Section: Introductory section*/
 .hero{ 
   background: var(--panel); 
+    background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 .hero-box{ 
   text-align: center; 
@@ -153,6 +228,7 @@ a{
   gap: 24px; margin: 28px 0 16px; 
 }
 .filter-label{ 
+  font-family: 'Pixelify Sans', sans-serif;
   font-weight: 700; 
   font-size: 11.5px; 
   letter-spacing: .09em; 
@@ -197,19 +273,19 @@ a{
 }
 .spot-card{ 
   background: #FFFFFF; 
-  border: none; 
-  border-radius: 14px; 
+  border: 1px solid var(--bevel-dark);
+  border-radius: 2px; 
   overflow: hidden; 
   display: flex; 
   flex-direction: column; 
-  box-shadow: 0 2px 10px rgba(38,50,65,0.08); 
+  box-shadow: 0 1px 3px rgba(38,50,65,0.15);
 }
 .spot-photo{
   width: 100%;
   height: 160px;
   object-fit: cover;
   display: block;
-  border-radius: 12px 12px 0 0;
+  border-radius: 0;
 }
 .spot-body{ 
   padding: 14px 16px 16px; 
@@ -223,7 +299,7 @@ a{
   gap: 8px; 
 }
 .spot-name{ 
-  font-family: 'Fraunces', serif; 
+  font-family: 'Pixelify Sans', sans-serif; 
   font-weight: 600; 
   font-size: 16px; 
 }
@@ -272,12 +348,13 @@ a{
 }
 .testimonial-card{ 
   background: var(--bg); 
-  border: none; 
-  border-radius: 14px; 
+  border: 1px solid;
+  border-color: var(--bevel-light) var(--bevel-dark) var(--bevel-dark) var(--bevel-light);
+  border-radius: 2px;
   padding: 18px;
   display: flex; 
   gap: 14px; 
-  box-shadow: 0 2px 10px rgba(38,50,65,0.08); 
+  box-shadow: inset -1px -1px 0 var(--bevel-mid), 0 1px 3px rgba(38,50,65,0.15);
 }
 .avatar{ 
   width: 38px; 
@@ -315,8 +392,8 @@ a{
   gap: 24px; 
 }
 .footer-ComfyGrade{ 
-  font-family: 'Fraunces', serif; 
-  font-weight: 700; 
+  font-family: 'Daydream', monospace; 
+  font-weight: 400;
   font-size: 19px; 
   color: #F9F6F1; 
 }
@@ -338,6 +415,13 @@ a{
   color: #E4E9F0; 
 }
 .footer-col a:hover{ 
+  color: #F9F6F1; 
+}
+
+.footer-brand{ 
+  font-family: 'Daydream', monospace; 
+  font-weight: 400;
+  font-size: 19px; 
   color: #F9F6F1; 
 }
 
