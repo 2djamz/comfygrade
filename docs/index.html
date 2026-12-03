@@ -19,10 +19,15 @@
       <a href="#footer">Information</a>
       <a href="focus/index.html">Focus Space</a>
     </nav>
-    <div class="auth-buttons">
+    <div class="auth-buttons" id="auth-buttons">
       <a href="login.html" class="btn btn-outline">Log in</a>
       <a href="signup.html" class="btn btn-fill">Sign up</a>
 
+    </div>
+    <div class="user-menu" id="user-menu" style="display:none; align-items:center; gap:10px;">
+      <span class="user-avatar" id="user-avatar"></span>
+      <span class="user-name" id="user-name"></span>
+      <button class="btn btn-outline" id="logout-btn" type="button">Log out</button>
     </div>
   </div>
 </header>
@@ -139,5 +144,6 @@
 </footer>
 
 <script src="features.js"></script>
+<script src="auth-state.js"></script>
 </body>
 </html>

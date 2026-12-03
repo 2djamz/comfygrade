@@ -3,6 +3,7 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
+const crypto = require('crypto');
 const mysql = require('mysql2/promise');
 
 const app = express();
@@ -21,6 +22,18 @@ const pool = mysql.createPool({
 });
 
 const SJSU_CAMPUS = { lat: 37.3352, lng: -121.8811 };
+
+function hashPassword(password) {
+  const salt = crypto.randomBytes(16).toString('hex');
+  const hash = crypto.scryptSync(password, salt, 64).toString('hex');
+  return `${salt}:${hash}`;
+}
+
+function verifyPassword(password, stored) {
+  const [salt, hash] = stored.split(':');
+  const hashToVerify = crypto.scryptSync(password, salt, 64).toString('hex');
+  return hash === hashToVerify;
+}
 
 function distanceMiles(a, b) {
   const R = 3958.8;
@@ -192,6 +205,46 @@ app.get('/api/place-photo', async (req, res) => {
   } catch (err) {
     console.error(err);
     res.status(500).end();
+  }
+});
+
+app.post('/api/signup', async (req, res) => {
+  try {
+    const { name, email, password } = req.body;
+    if (!name || !email || !password) {
+      return res.status(400).json({ error: 'missing_fields' });
+    }
+    const [existing] = await pool.query('SELECT id FROM users WHERE email = ?', [email]);
+    if (existing.length) {
+      return res.status(409).json({ error: 'email_taken' });
+    }
+    const password_hash = hashPassword(password);
+    const [result] = await pool.query(
+      'INSERT INTO users (name, email, password_hash) VALUES (?, ?, ?)',
+      [name, email, password_hash]
+    );
+    res.json({ success: true, user: { id: result.insertId, name, email } });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'server_error' });
+  }
+});
+
+app.post('/api/login', async (req, res) => {
+  try {
+    const { email, password } = req.body;
+    if (!email || !password) {
+      return res.status(400).json({ error: 'missing_fields' });
+    }
+    const [rows] = await pool.query('SELECT * FROM users WHERE email = ?', [email]);
+    if (!rows.length || !verifyPassword(password, rows[0].password_hash)) {
+      return res.status(401).json({ error: 'invalid_credentials' });
+    }
+    const user = rows[0];
+    res.json({ success: true, user: { id: user.id, name: user.name, email: user.email } });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'server_error' });
   }
 });
 

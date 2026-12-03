@@ -9,7 +9,7 @@ document.querySelectorAll('.auth-form').forEach((form) => {
     confirmation.addEventListener('input', clearConfirmationError);
   }
 
-  form.addEventListener('submit', (event) => {
+  form.addEventListener('submit', async (event) => {
     event.preventDefault();
 
     if (confirmation && password.value !== confirmation.value) {
@@ -18,8 +18,43 @@ document.querySelectorAll('.auth-form').forEach((form) => {
       return;
     }
 
-    message.textContent = form.dataset.authAction === 'signup'
-      ? 'Account creation is not connected yet.'
-      : 'Sign-in is not connected yet.';
+    const action = form.dataset.authAction;
+    const endpoint = action === 'signup' ? '/api/signup' : '/api/login';
+
+    const payload = {
+      email: form.querySelector('[name="email"]').value,
+      password: password.value,
+    };
+    if (action === 'signup') {
+      payload.name = form.querySelector('[name="name"]').value;
+    }
+
+    message.textContent = action === 'signup' ? 'Creating account...' : 'Signing in...';
+
+    try {
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        if (data.error === 'email_taken') {
+          message.textContent = 'An account with that email already exists.';
+        } else if (data.error === 'invalid_credentials') {
+          message.textContent = 'Incorrect email or password.';
+        } else {
+          message.textContent = 'Something went wrong. Please try again.';
+        }
+        return;
+      }
+
+      localStorage.setItem('comfygrade-user', JSON.stringify(data.user));
+      message.textContent = action === 'signup' ? 'Account created! Redirecting...' : 'Signed in! Redirecting...';
+      setTimeout(() => { window.location.href = 'index.html'; }, 800);
+    } catch (err) {
+      message.textContent = 'Could not reach the server. Is it running?';
+    }
   });
 });

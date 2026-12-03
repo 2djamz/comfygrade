@@ -15,8 +15,13 @@
     <div class="search-row" style="max-width:380px;">
       <input id="search-input" type="text" placeholder="🔎 Search buildings, libraries, cafes…">
     </div>
-    <div class="auth-buttons">
+    <div class="auth-buttons" id="auth-buttons">
       <a href="login.html" class="btn btn-outline">Log in</a>
+    </div>
+    <div class="user-menu" id="user-menu" style="display:none; align-items:center; gap:10px;">
+      <span class="user-avatar" id="user-avatar"></span>
+      <span class="user-name" id="user-name"></span>
+      <button class="btn btn-outline" id="logout-btn" type="button">Log out</button>
     </div>
   </div>
 </header>
@@ -101,5 +106,6 @@
 
 <script src="map.js"></script>
 <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBVbVlfHokacKJXTWWRTTE8TQG6_guGJO0&callback=initComfyGradeMap" async defer></script>
+<script src="auth-state.js"></script>
 </body>
 </html>
