@@ -33,7 +33,7 @@ async function main() {
   INSERT INTO locations
     (building_name, floor_desc, seating_min, seating_max, seating_type,
      outlets_min, outlets_max, outlets_desc, noise_level, noise_notes,
-     hours_mon_thu, hours_friday, hours_saturday, hours_sunday, access_type, notes)
+     hours_mon_thurs, hours_friday, hours_saturday, hours_sunday, access_type, notes)
   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
 `;
 
