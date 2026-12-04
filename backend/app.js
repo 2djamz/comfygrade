@@ -10,6 +10,7 @@ const PORT = process.env.PORT || 3000;
 
 app.use(cors());
 app.use(express.json());
+app.use(require('cookie-parser')());
 
 app.use(express.static(path.join(__dirname, '..', 'docs')));
 
@@ -194,6 +195,12 @@ app.get('/api/place-photo', async (req, res) => {
     res.status(500).end();
   }
 });
+
+
+// ---- Login/signup (EJ's authRoutes.js) ----
+const { initAuthTables, createAuthRouter } = require('./authRoutes');
+app.use('/api/auth', createAuthRouter(pool));
+Promise.resolve(initAuthTables(pool)).catch(err => console.error('Auth table setup failed:', err));
 
 app.listen(PORT, () => {
   console.log(`ComfyGrade server running on http://localhost:${PORT}`);
