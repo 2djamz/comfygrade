@@ -15,7 +15,7 @@ app.use(cors(corsOptions));
 app.use(express.json());
 app.use(cookieParser());
 
-app.use(express.static(path.join(__dirname, '..', 'docs')));
+app.use(express.static(path.join(__dirname, '..', '..', 'docs')));
 
 const pool = mysql.createPool({
   host: process.env.DB_HOST || 'localhost',
