@@ -4,14 +4,18 @@ const express = require('express');
 const cors = require('cors');
 const path = require('path');
 const mysql = require('mysql2/promise');
+const cookieParser = require('cookie-parser');
+const { corsOptions, initAuthTables, createAuthRouter } = require('./authRoutes');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-app.use(cors());
+if (process.env.NODE_ENV === 'production') app.set('trust proxy', 1);
+app.use(cors(corsOptions));
 app.use(express.json());
+app.use(cookieParser());
 
-app.use(express.static(path.join(__dirname, '..', 'frontend')));
+app.use(express.static(path.join(__dirname, '..', 'docs')));
 
 const pool = mysql.createPool({
   host: process.env.DB_HOST || 'localhost',
@@ -19,6 +23,12 @@ const pool = mysql.createPool({
   password: process.env.DB_PASSWORD || 'comfygrade123',
   database: process.env.DB_NAME || 'comfygrade_db',
 });
+
+initAuthTables(pool).catch((err) => {
+  console.error('Could not create the login tables:', err);
+  process.exit(1);
+});
+app.use('/api/auth', createAuthRouter(pool));
 
 const SJSU_CAMPUS = { lat: 37.3352, lng: -121.8811 };
 
