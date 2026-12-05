@@ -137,28 +137,42 @@ app.get('/api/nearby-food', async (req, res) => {
     const seen = new Map();
 
     for (const type of ['cafe', 'restaurant']) {
-      const url = `https://maps.googleapis.com/maps/api/place/nearbysearch/json?location=${lat},${lng}&radius=${radiusMeters}&type=${type}&key=${apiKey}`;
-      const r = await fetch(url);
+      const r = await fetch('https://places.googleapis.com/v1/places:searchNearby', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Goog-Api-Key': apiKey,
+          'X-Goog-FieldMask':
+            'places.id,places.displayName,places.formattedAddress,places.location,places.rating,places.currentOpeningHours.openNow,places.photos',
+        },
+        body: JSON.stringify({
+          includedTypes: [type],
+          maxResultCount: 20,
+          locationRestriction: {
+            circle: { center: { latitude: lat, longitude: lng }, radius: radiusMeters },
+          },
+        }),
+      });
       const data = await r.json();
-      if (data.status !== 'OK' && data.status !== 'ZERO_RESULTS') {
-        console.warn('Places API error:', data.status, data.error_message);
+      if (!r.ok) {
+        console.warn('Places API error:', data.error?.status, data.error?.message);
         continue;
       }
-      for (const place of data.results || []) {
-        if (seen.has(place.place_id)) continue;
-        const plat = place.geometry?.location?.lat ?? null;
-        const plng = place.geometry?.location?.lng ?? null;
-        seen.set(place.place_id, {
-          id: `google-${place.place_id}`,
+      for (const place of data.places || []) {
+        if (seen.has(place.id)) continue;
+        const plat = place.location?.latitude ?? null;
+        const plng = place.location?.longitude ?? null;
+        seen.set(place.id, {
+          id: `google-${place.id}`,
           source: 'google',
-          building_name: place.name,
-          floor_desc: place.vicinity || null,
+          building_name: place.displayName?.text || null,
+          floor_desc: place.formattedAddress || null,
           lat: plat,
           lng: plng,
           rating: place.rating ?? null,
-          open_now: place.opening_hours?.open_now ?? null,
-          place_id: place.place_id,
-          photo_reference: place.photos?.[0]?.photo_reference ?? null,
+          open_now: place.currentOpeningHours?.openNow ?? null,
+          place_id: place.id,
+          photo_reference: place.photos?.[0]?.name ?? null,
           distanceMiles:
             plat != null && plng != null
               ? Math.round(distanceMiles(origin, { lat: plat, lng: plng }) * 10) / 10
@@ -184,7 +198,7 @@ app.get('/api/place-photo', async (req, res) => {
     const apiKey = process.env.GOOGLE_PLACES_API_KEY || process.env.GOOGLE_GEOCODING_API_KEY;
     if (!apiKey) return res.status(404).end();
 
-    const googleUrl = `https://maps.googleapis.com/maps/api/place/photo?maxwidth=${maxwidth}&photoreference=${ref}&key=${apiKey}`;
+    const googleUrl = `https://places.googleapis.com/v1/${ref}/media?maxWidthPx=${maxwidth}&key=${apiKey}`;
     const googleRes = await fetch(googleUrl);
     if (!googleRes.ok) return res.status(404).end();
     const buffer = Buffer.from(await googleRes.arrayBuffer());
