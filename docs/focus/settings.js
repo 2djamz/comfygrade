@@ -91,11 +91,11 @@ window.ComfyTimer = window.ComfyTimer || {};
     themeButton.setAttribute('aria-checked', String(dark));
     themeLabel.textContent = dark ? 'dark mode' : 'light mode';
   }
-  setTheme(storage.get('comfygrade.theme') === 'dark');
+  setTheme(storage.get('comfygrade-dark-mode') === 'true');
   themeButton.addEventListener('click', () => {
     const dark = !document.body.classList.contains('dark');
     setTheme(dark);
-    storage.set('comfygrade.theme', dark ? 'dark' : 'light');
+    storage.set('comfygrade-dark-mode', dark);
   });
   alarmToggle.addEventListener('change', () => {
     app.settings.alarmOn = alarmToggle.checked;
