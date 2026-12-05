@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Building Details | ComfyGrade</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<link rel="stylesheet" href="https://2djamz.github.io/comfygrade/style.css">
+<link rel="stylesheet" href="building-details.css">
+</head>
+<body class="building-page">
+
+<header class="site-header">
+  <div class="container header-row">
+    <a href="https://2djamz.github.io/comfygrade/index.html" class="logo">ComfyGrade</a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="https://2djamz.github.io/comfygrade/index.html#filters">Features</a>
+      <a href="https://2djamz.github.io/comfygrade/index.html#spots">Spots</a>
+      <a href="https://2djamz.github.io/comfygrade/index.html#testimonials">Testimonials</a>
+      <a href="https://2djamz.github.io/comfygrade/index.html#footer">Information</a>
+      <a href="https://2djamz.github.io/comfygrade/focus/index.html">Focus Space</a>
+    </nav>
+    <div class="auth-buttons">
+      <a href="https://2djamz.github.io/comfygrade/login.html" id="account-link" class="btn btn-fill">
+        <i class="fa-regular fa-user" aria-hidden="true"></i> <span id="account-label">Sign in</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="building-content">
+  <a class="back" href="https://2djamz.github.io/comfygrade/index.html#spots">← Back to study spots</a>
+
+  <section class="hero">
+    <div>
+      <p class="eyebrow">SAN JOSÉ STATE UNIVERSITY</p>
+      <h1 id="building-name"></h1>
+      <p id="building-meta" class="meta"></p>
+      <div class="chips" id="building-chips"></div>
+    </div>
+    <button class="save-btn" id="save" type="button" aria-pressed="false"></button>
+  </section>
+
+  <p id="missing-data" hidden></p>
+
+  <div class="layout">
+    <aside class="panel directory">
+      <h2>Floor Directory</h2>
+      <div class="directory-list" id="floors"></div>
+    </aside>
+
+    <section class="panel overview">
+      <h2 id="floor-title"></h2>
+      <div class="info">
+        <div class="seating-heading">
+          <span class="symbol big"><i class="fa-solid fa-chair" aria-hidden="true"></i></span>
+          <div>
+            <small>SEATING INFORMATION</small>
+            <h3 id="seat-count"></h3>
+            <ul id="amenities"></ul>
+          </div>
+        </div>
+      </div>
+      <p class="no-space" id="no-space" hidden></p>
+      <h3 class="environment-heading">Current Study Environment</h3>
+      <div class="status-grid" id="metrics"></div>
+      <p class="timestamp" id="timestamp"></p>
+    </section>
+
+    <section class="panel update">
+      <h2 id="update-title"></h2>
+      <form id="status-form">
+        <div id="questions"></div>
+        <button class="primary full" type="submit">Submit Status Update</button>
+        <p class="message" id="status-message" role="status"></p>
+      </form>
+    </section>
+  </div>
+
+  <section class="panel reviews">
+    <div class="review-heading">
+      <div>
+        <h2>Student Reviews</h2>
+        <div class="review-summary" id="review-summary" aria-live="polite"></div>
+      </div>
+      <div class="review-tools">
+        <select id="filter" aria-label="Filter reviews">
+          <option value="all">All floors</option>
+          <option value="current">Selected floor</option>
+        </select>
+        <button class="primary" id="write-review" type="button">Write a Review</button>
+      </div>
+    </div>
+
+    <form id="review-form" hidden>
+      <h3>Share your experience</h3>
+      <p class="muted" id="reviewing"></p>
+      <div class="stars" id="stars" role="group" aria-label="Star rating"></div>
+      <label>What stood out to you?</label>
+      <div class="tags" id="tags"></div>
+      <label for="review-text">Your review</label>
+      <textarea id="review-text" placeholder="Tell other students about your study experience..." maxlength="1000" required></textarea>
+      <button class="primary" type="submit">Post Review</button>
+      <p class="message" id="review-message" role="status"></p>
+    </form>
+
+    <div id="review-list"></div>
+  </section>
+</main>
+
+<script src="buildings-data.js" defer></script>
+<script src="building-details.js" defer></script>
+</body>
+</html>
