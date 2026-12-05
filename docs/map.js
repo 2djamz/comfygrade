@@ -60,7 +60,8 @@ function spotRowHTML(spot) {
     return `
       <a class="spot-row" href="https://www.google.com/maps/place/?q=place_id:${spot.place_id}" target="_blank" rel="noopener">
         ${spot.photo_reference
-          ? `<img class="spot-row-photo" src="/api/place-photo?ref=${spot.photo_reference}&maxwidth=200" alt="">`
+          ? `<img class="spot-row-photo" src="/api/place-photo?ref=${spot.photo_reference}&maxwidth=200" alt=""
+            onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'spot-row-photo'}))">`
           : `<div class="spot-row-photo"></div>`}
         <div class="spot-row-body">
           <div class="spot-name">${spot.building_name}</div>
@@ -83,7 +84,8 @@ function spotRowHTML(spot) {
   return `
     <a class="spot-row" href="spot-detail.html?id=${spot.id}">
       ${spot.photo_reference
-        ? `<img class="spot-row-photo" src="/api/place-photo?ref=${spot.photo_reference}&maxwidth=200" alt="">`
+        ? `<img class="spot-row-photo" src="/api/place-photo?ref=${spot.photo_reference}&maxwidth=200" alt=""
+          onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'spot-row-photo'}))">`
         : `<div class="spot-row-photo"></div>`}
       <div class="spot-row-body">
         <div class="spot-name">${spot.building_name}${spot.floor_desc ? `, ${spot.floor_desc}` : ''}</div>
@@ -300,6 +302,8 @@ if (darkModeToggle) {
   });
 }
 applyDarkModePref();
+
+
 
 (async () => {
   state.userLocation = await requestUserLocation();

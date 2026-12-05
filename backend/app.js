@@ -186,6 +186,7 @@ app.get('/api/place-photo', async (req, res) => {
 
     const googleUrl = `https://maps.googleapis.com/maps/api/place/photo?maxwidth=${maxwidth}&photoreference=${ref}&key=${apiKey}`;
     const googleRes = await fetch(googleUrl);
+    if (!googleRes.ok) return res.status(404).end();
     const buffer = Buffer.from(await googleRes.arrayBuffer());
 
     res.set('Content-Type', googleRes.headers.get('content-type') || 'image/jpeg');
