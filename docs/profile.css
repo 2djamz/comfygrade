@@ -874,3 +874,8 @@ body.profile-page {
   right: 4px;
   bottom: 8px;
 }
+
+/* Message shown when logged out or the server can't be reached */
+.profile-page .profile-message { max-width: 560px; margin: 40px auto; text-align: center; }
+.profile-page .profile-message h2 { margin-bottom: 8px; }
+.profile-page .profile-message p { color: var(--muted-text); margin-bottom: 18px; }

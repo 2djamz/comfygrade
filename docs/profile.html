@@ -6,24 +6,23 @@
 <title>Student Profile | ComfyGrade</title>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-<link rel="stylesheet" href="https://2djamz.github.io/comfygrade/style.css">
+<link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="profile.css">
-<script src="buildings-data.js" defer></script>
 <script src="profile.js" defer></script>
 </head>
 <body class="profile-page">
 <header class="site-header">
   <div class="container header-row">
-    <a href="https://2djamz.github.io/comfygrade/index.html" class="logo">ComfyGrade</a>
+    <a href="index.html" class="logo">ComfyGrade</a>
     <nav class="nav-links" aria-label="Main navigation">
-      <a href="https://2djamz.github.io/comfygrade/index.html#filters">Features</a>
-      <a href="https://2djamz.github.io/comfygrade/index.html#spots">Spots</a>
-      <a href="https://2djamz.github.io/comfygrade/index.html#testimonials">Testimonials</a>
-      <a href="https://2djamz.github.io/comfygrade/index.html#footer">Information</a>
-      <a href="https://2djamz.github.io/comfygrade/focus/index.html">Focus Space</a>
+      <a href="index.html#filters">Features</a>
+      <a href="index.html#spots">Spots</a>
+      <a href="index.html#testimonials">Testimonials</a>
+      <a href="index.html#footer">Information</a>
+      <a href="focus/index.html">Focus Space</a>
     </nav>
     <div class="auth-buttons">
-      <a href="https://2djamz.github.io/comfygrade/login.html" id="sign-out" class="btn btn-fill">Sign out</a>
+      <a href="login.html" id="sign-out" class="btn btn-fill">Sign out</a>
     </div>
   </div>
 </header>
@@ -61,11 +60,11 @@
 </div>
 <section id="overview" class="tab-content active" role="tabpanel" aria-labelledby="tab-overview">
 <div class="dashboard-grid">
-<section class="panel saved-spots"><div class="section-header"><h2>Saved Study Spots</h2><button class="view-all" data-open="saved-spots">View All <i class="fa-solid fa-arrow-right"></i></button></div><div class="spot-grid" id="overview-spots"></div><p class="empty-message" id="overview-empty" hidden>No saved study spots yet. <a class="inline-link" href="https://2djamz.github.io/comfygrade/index.html">Explore study spots</a></p></section>
+<section class="panel saved-spots"><div class="section-header"><h2>Saved Study Spots</h2><button class="view-all" data-open="saved-spots">View All <i class="fa-solid fa-arrow-right"></i></button></div><div class="spot-grid" id="overview-spots"></div><p class="empty-message" id="overview-empty" hidden>No saved study spots yet. <a class="inline-link" href="index.html">Explore study spots</a></p></section>
 <div class="right-column">
 <section class="panel study-tools">
 <h2>Study Tools</h2>
-<a class="focus-room" href="https://2djamz.github.io/comfygrade/focus/index.html">
+<a class="focus-room" href="focus/index.html">
 <span class="tool-icon"><i class="fa-solid fa-headphones" aria-hidden="true"></i></span>
 <span class="focus-copy"><strong>Focus Space</strong><small>Pomodoro timer, Spotify &amp; more</small></span>
 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
@@ -82,8 +81,8 @@
 </div></div>
 <section class="panel latest-reviews"><div class="section-header"><h2>Your Latest Reviews</h2><button class="view-all" data-open="my-reviews">View All <i class="fa-solid fa-arrow-right"></i></button></div><div id="overview-reviews"></div><p class="empty-message" id="overview-reviews-empty" hidden>You haven't submitted any reviews yet.</p></section>
 </section>
-<section id="saved-spots" class="tab-content" role="tabpanel" aria-labelledby="tab-saved-spots" hidden><div class="panel"><div class="section-header"><h2>My Saved Spots</h2><span id="saved-spots-total" class="saved-spots-total"></span></div><div class="all-spots-grid" id="all-saved-spots"></div><div class="empty-state" id="saved-spots-empty" hidden><i class="fa-regular fa-bookmark"></i><h3>No saved study spots yet</h3><p>Save your favorite study spots to find them here.</p><a class="explore-btn" href="https://2djamz.github.io/comfygrade/index.html">Explore Study Spots</a></div></div></section>
-<section id="my-reviews" class="tab-content" role="tabpanel" aria-labelledby="tab-my-reviews" hidden><div class="panel"><div class="section-header"><h2>My Reviews</h2><span id="reviews-total" class="reviews-total"></span></div><div id="all-reviews" class="reviews-list"></div><div class="empty-state" id="reviews-empty" hidden><i class="fa-regular fa-comment"></i><h3>No reviews yet</h3><p>Share your experience at your favorite study spots.</p><a class="explore-btn" href="https://2djamz.github.io/comfygrade/index.html">Explore Study Spots</a></div></div></section>
+<section id="saved-spots" class="tab-content" role="tabpanel" aria-labelledby="tab-saved-spots" hidden><div class="panel"><div class="section-header"><h2>My Saved Spots</h2><span id="saved-spots-total" class="saved-spots-total"></span></div><div class="all-spots-grid" id="all-saved-spots"></div><div class="empty-state" id="saved-spots-empty" hidden><i class="fa-regular fa-bookmark"></i><h3>No saved study spots yet</h3><p>Save your favorite study spots to find them here.</p><a class="explore-btn" href="index.html">Explore Study Spots</a></div></div></section>
+<section id="my-reviews" class="tab-content" role="tabpanel" aria-labelledby="tab-my-reviews" hidden><div class="panel"><div class="section-header"><h2>My Reviews</h2><span id="reviews-total" class="reviews-total"></span></div><div id="all-reviews" class="reviews-list"></div><div class="empty-state" id="reviews-empty" hidden><i class="fa-regular fa-comment"></i><h3>No reviews yet</h3><p>Share your experience at your favorite study spots.</p><a class="explore-btn" href="index.html">Explore Study Spots</a></div></div></section>
 </main>
 <dialog class="modal-box" id="profile-modal" aria-labelledby="modal-title"><div class="modal-header"><h2 id="modal-title">Edit Profile</h2><button class="close-modal" id="close-modal" aria-label="Close" type="button">&times;</button></div><p class="modal-description">Update your personal information.</p><form id="edit-profile-form"><div class="form-group"><label for="edit-name">Full Name</label><input id="edit-name" type="text" required maxlength="100"></div><div class="form-group"><label for="edit-major">Major</label><input id="edit-major" type="text" required maxlength="100"></div><div class="form-group"><label for="edit-university">University</label><input id="edit-university" type="text" required maxlength="100"></div><div class="modal-buttons"><button class="cancel-btn" id="cancel-edit" type="button">Cancel</button><button class="save-btn" type="submit">Save Changes</button></div></form></dialog>
 <dialog class="modal-box" id="review-modal" aria-labelledby="review-modal-title"><div class="modal-header"><h2 id="review-modal-title">Edit Review</h2><button class="close-modal" id="close-review-modal" type="button" aria-label="Close">&times;</button></div><p class="modal-description" id="review-building-name"></p><form id="edit-review-form"><div class="form-group"><span class="field-label">Your Rating</span><div class="star-rating" role="group" aria-label="Your rating"><button type="button" class="star-btn" data-rating="1" aria-label="1 star">★</button><button type="button" class="star-btn" data-rating="2" aria-label="2 stars">★</button><button type="button" class="star-btn" data-rating="3" aria-label="3 stars">★</button><button type="button" class="star-btn" data-rating="4" aria-label="4 stars">★</button><button type="button" class="star-btn" data-rating="5" aria-label="5 stars">★</button></div></div><div class="form-group"><label for="edit-review-comment">Your Review</label><textarea id="edit-review-comment" rows="5" maxlength="1000" required></textarea></div><div class="modal-buttons"><button class="cancel-btn" id="cancel-review-edit" type="button">Cancel</button><button class="save-btn" type="submit">Save Changes</button></div></form></dialog>
