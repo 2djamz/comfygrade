@@ -9,7 +9,7 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(cors());
-app.use(express.json());
+app.use(express.json({ limit: '1mb' })); // room for a profile photo
 app.use(require('cookie-parser')());
 
 app.use(express.static(path.join(__dirname, '..', 'docs')));
@@ -214,8 +214,18 @@ app.get('/api/place-photo', async (req, res) => {
 
 // ---- Login/signup (EJ's authRoutes.js) ----
 const { initAuthTables, createAuthRouter } = require('./authRoutes');
-app.use('/api/auth', createAuthRouter(pool));
-Promise.resolve(initAuthTables(pool)).catch(err => console.error('Auth table setup failed:', err));
+const authRouter = createAuthRouter(pool);
+app.use('/api/auth', authRouter);
+
+// ---- Student profile + building details (profileRoutes.js) ----
+// Saved buildings, reviews, floor conditions, profile info and photo
+const { initProfileTables, createProfileRouter } = require('./profileRoutes');
+app.use('/api', createProfileRouter(pool, authRouter.requireAuth));
+
+// Login tables first, then the profile tables that point at them
+Promise.resolve(initAuthTables(pool))
+  .then(() => initProfileTables(pool))
+  .catch(err => console.error('Table setup failed:', err));
 
 
 // ---- Load Google Maps with the key from .env (keeps it out of the HTML/GitHub) ----

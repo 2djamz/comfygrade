@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ComfyGrade</title>
+<script>
+  // The study spot cards on index.html and map.html link here with a numeric location id
+  // (spot-detail.html?id=12). Send the student to the building details page for that building.
+  (async () => {
+    const id = new URLSearchParams(location.search).get('id');
+    let building = '';
+    try {
+      const res = await fetch(`/api/buildings/from-location/${encodeURIComponent(id)}`);
+      if (res.ok) building = (await res.json()).id;
+    } catch (e) {}
+    location.replace(`building-details.html?id=${encodeURIComponent(building)}`);
+  })();
+</script>
+</head>
+<body>
+<p style="font-family:sans-serif">Opening building…</p>
+</body>
+</html>
