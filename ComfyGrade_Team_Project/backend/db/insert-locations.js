@@ -9,7 +9,7 @@
 // defaults, so you never have to hardcode your password in this file:
 //   DB_HOST (default: localhost)
 //   DB_USER (default: root)
-//   DB_PASSWORD (default: comfygrade123)
+//   DB_PASSWORD (required, set in .env)
 //   DB_NAME (default: comfygrade_db)
 
 const fs = require('fs');
@@ -23,7 +23,7 @@ async function main() {
   const conn = await mysql.createConnection({
     host: process.env.DB_HOST || 'localhost',
     user: process.env.DB_USER || 'root',
-    password: process.env.DB_PASSWORD || 'comfygrade123',
+    password: process.env.DB_PASSWORD,
     database: process.env.DB_NAME || 'comfygrade_db',
   });
 

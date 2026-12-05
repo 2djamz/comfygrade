@@ -17,7 +17,7 @@ app.use(express.static(path.join(__dirname, '..', 'docs')));
 const pool = mysql.createPool({
   host: process.env.DB_HOST || 'localhost',
   user: process.env.DB_USER || 'root',
-  password: process.env.DB_PASSWORD || 'comfygrade123',
+  password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME || 'comfygrade_db',
 });
 
@@ -201,6 +201,17 @@ app.get('/api/place-photo', async (req, res) => {
 const { initAuthTables, createAuthRouter } = require('./authRoutes');
 app.use('/api/auth', createAuthRouter(pool));
 Promise.resolve(initAuthTables(pool)).catch(err => console.error('Auth table setup failed:', err));
+
+
+// ---- Load Google Maps with the key from .env (keeps it out of the HTML/GitHub) ----
+app.get('/api/maps-loader.js', (req, res) => {
+  const src = 'https://maps.googleapis.com/maps/api/js?key=' +
+    encodeURIComponent(process.env.GOOGLE_MAPS_JS_KEY || '') + '&callback=initComfyGradeMap';
+  res.type('application/javascript').send(
+    '(function(){var s=document.createElement("script");s.src=' + JSON.stringify(src) +
+    ';s.async=true;document.head.appendChild(s);})();'
+  );
+});
 
 app.listen(PORT, () => {
   console.log(`ComfyGrade server running on http://localhost:${PORT}`);
