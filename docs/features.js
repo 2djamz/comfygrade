@@ -42,7 +42,7 @@ function spotCardHTML(spot) {
   return `
     <a class="spot-card" href="spot-detail.html?id=${spot.id}">
       ${spot.photo_reference
-        ? `<img class="spot-photo" src="/api/place-photo?ref=${spot.photo_reference}&maxwidth=300" alt=""
+        ? `<img class="spot-photo" src="/api/place-photo?ref=${encodeURIComponent(spot.photo_reference)}&maxwidth=400" alt=""
             onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'spot-photo'}))">`
         : `<div class="spot-photo"></div>`}
       <div class="spot-body">

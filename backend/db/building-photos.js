@@ -1,20 +1,35 @@
 require('dotenv').config();
 const mysql = require('mysql2/promise');
 
+const SJSU_CAMPUS = { lat: 37.3352, lng: -121.8811 };
 const apiKey = process.env.GOOGLE_PLACES_API_KEY || process.env.GOOGLE_GEOCODING_API_KEY;
 
 async function findPhotoReference(buildingName) {
-  const query = encodeURIComponent(`${buildingName}, San Jose State University, San Jose, CA`);
-  const findUrl = `https://maps.googleapis.com/maps/api/place/findplacefromtext/json?input=${query}&inputtype=textquery&fields=place_id&key=${apiKey}`;
-  const findRes = await fetch(findUrl);
-  const findData = await findRes.json();
-  const placeId = findData.candidates?.[0]?.place_id;
-  if (!placeId) return null;
+  const r = await fetch('https://places.googleapis.com/v1/places:searchText', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-Goog-Api-Key': apiKey,
+      'X-Goog-FieldMask': 'places.id,places.displayName,places.photos',
+    },
+    body: JSON.stringify({
+      textQuery: `${buildingName}, San Jose State University, San Jose, CA`,
+      locationBias: {
+        circle: {
+          center: { latitude: SJSU_CAMPUS.lat, longitude: SJSU_CAMPUS.lng },
+          radius: 1000,
+        },
+      },
+      maxResultCount: 1,
+    }),
+  });
 
-  const detailsUrl = `https://maps.googleapis.com/maps/api/place/details/json?place_id=${placeId}&fields=photos&key=${apiKey}`;
-  const detailsRes = await fetch(detailsUrl);
-  const detailsData = await detailsRes.json();
-  return detailsData.result?.photos?.[0]?.photo_reference ?? null;
+  const data = await r.json();
+  if (!r.ok) {
+    console.warn('  Places API error:', data.error?.message);
+    return null;
+  }
+  return data.places?.[0]?.photos?.[0]?.name ?? null;
 }
 
 async function main() {
@@ -40,7 +55,7 @@ async function main() {
     } catch (err) {
       console.error(`  error for ${row.building_name}:`, err.message);
     }
-    await new Promise((r) => setTimeout(r, 200)); // small delay, be gentle on rate limits
+    await new Promise((r) => setTimeout(r, 200)); 
   }
 
   await pool.end();
