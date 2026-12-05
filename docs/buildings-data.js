@@ -196,8 +196,98 @@ const buildings = {
   "library": {
     "name": "Dr. Martin Luther King Jr. Library",
     "type": "Library",
-    "amenities": [],
-    "floors": []
+    "amenities": ["Quiet upper floors", "Study rooms", "Open 8 a.m.–8 p.m."],
+    "floors": [
+      {
+        "name": "Lower level",
+        "description": "Table & chair seating",
+        "seats": "About 100 seats",
+        "amenities": [
+          "Quiet",
+          "Presentation practice room",
+          "Microform readers",
+          "Mel Chin artwork",
+          "Drinking fountain"
+        ]
+      },
+      {
+        "name": "Floor 2",
+        "description": "Table & chair seating",
+        "seats": "About 150 seats",
+        "amenities": [
+          "Moderate noise",
+          "SJSU Writing Center",
+          "Public computers",
+          "Printer and copier",
+          "DiNapoli Gallery"
+        ]
+      },
+      {
+        "name": "Floor 3",
+        "description": "Table & chair seating",
+        "seats": "About 150 seats",
+        "amenities": [
+          "Moderate noise",
+          "Tech Training Center",
+          "Recording studio",
+          "KLEVR Lab",
+          "Printer",
+          "Vending machine"
+        ]
+      },
+      {
+        "name": "Floor 4",
+        "description": "Tables & couches",
+        "seats": "About 100 seats",
+        "amenities": [
+          "Usually lively",
+          "Beethoven Center",
+          "Listening stations",
+          "Music collection",
+          "Seed library",
+          "Scanner"
+        ]
+      },
+      {
+        "name": "Floor 5",
+        "description": "Quiet floor",
+        "seats": "About 150 seats",
+        "amenities": [
+          "Quiet",
+          "Reservable private study rooms"
+        ]
+      },
+      {
+        "name": "Floor 6",
+        "description": "Quiet floor",
+        "seats": "About 150 seats",
+        "amenities": [
+          "Quiet",
+          "Reservable private study rooms",
+          "Quiet study room"
+        ]
+      },
+      {
+        "name": "Floor 7",
+        "description": "Quiet floor",
+        "seats": "About 150 seats",
+        "amenities": [
+          "Quiet",
+          "Reservable private study rooms",
+          "Silent study room"
+        ]
+      },
+      {
+        "name": "Floor 8",
+        "description": "Quiet floor",
+        "seats": "About 150 seats",
+        "amenities": [
+          "Quiet",
+          "Reservable private study rooms",
+          "Quiet study room"
+        ]
+      }
+    ]
   },
 
   "sweeny": {
