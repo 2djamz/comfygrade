@@ -194,11 +194,16 @@ function createAuthRouter(pool) {
 
   router.post('/forgot-password', resetLimiter, wrap(async (req, res) => {
     const email = normalizeEmail(req.body.email);
+    console.log('[forgot-password] received for:', JSON.stringify(email));
     const generic = { message: 'If an account exists for that email, a reset link is on its way.' };
-    if (!EMAIL_RE.test(email)) return res.json(generic);
+    if (!EMAIL_RE.test(email)) {
+      console.log('[forgot-password] failed email format check');
+      return res.json(generic);
+    }
 
     const [rows] = await pool.query('SELECT id, email FROM auth_users WHERE email = ?', [email]);
     const user = rows[0];
+    console.log('[forgot-password] user found:', !!user);
     if (user) {
       const rawToken = crypto.randomBytes(32).toString('hex');
       await pool.query('DELETE FROM auth_password_resets WHERE user_id = ?', [user.id]);
@@ -207,7 +212,10 @@ function createAuthRouter(pool) {
         [user.id, sha256(rawToken), new Date(Date.now() + RESET_TTL_MS)]);
 
       const link = `${FRONTEND_URL}/reset-password.html?token=${rawToken}`;
-      sendResetEmail(user.email, link).catch((err) => console.error('Reset email failed:', err));
+      console.log('[forgot-password] sending to', user.email, 'link:', link);
+      sendResetEmail(user.email, link)
+        .then(() => console.log('[forgot-password] email sent OK'))
+        .catch((err) => console.error('[forgot-password] EMAIL FAILED:', err));
     }
     res.json(generic);
   }));
