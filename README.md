@@ -4,8 +4,6 @@ Link: https://2djamz.github.io/comfygrade/index.html
 
 # Google API Keys Access
 
-Needed for the map, spot photos, and nearby food. Each person creates their own. Without keys, the site still runs (login,signup, filters, and spot listings all work).
-
 ### 1. Create a project
 1. Go to https://console.cloud.google.com and sign in.
 2. Click the project dropdown at the top → **New Project** → name it → **Create**.
@@ -14,7 +12,7 @@ Needed for the map, spot photos, and nearby food. Each person creates their own.
 ### 2. Turn on the APIs
 Go to **APIs & Services → Library**, search for each of these, and click **Enable**:
 - Maps JavaScript API
-- Places API (nearby food and spot photos)
+- Places API (new)
 - Geocoding API
 
 ### 3. Create two keys
