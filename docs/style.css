@@ -556,6 +556,22 @@ a{
   border-color: #E4E9F0;
 }
 
+.spot-photo,
+.spot-row-photo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(128, 128, 128, 0.12);
+  color: rgba(128, 128, 128, 0.6);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.spot-photo::after,
+.spot-row-photo::after {
+  content: "📷 No photo";
+}
+
 /*This is to ensure that everything would be formatted well on smaller screens such as mobile screens*/ 
 @media (max-width: 640px) {
   .filter-groups{
